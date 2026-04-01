@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LD Technologies | Kacheri, Kotido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f1a;
+            --bg-nav: rgba(10, 15, 26, 0.85);
+            --bg-card: #131b2f;
+            --cyan: #00f0ff;
+            --cyan-glow: rgba(0, 240, 255, 0.4);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Tech Grid Background */
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Syne', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .logo-badge {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-badge span {
+            color: var(--cyan);
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            transition: 0.3s;
+        }
+
+        .btn {
+            background: transparent;
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 10px transparent;
+        }
+
+        .btn:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 5% 50px;
+            position: relative;
+        }
+
+        .location-tag {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--cyan);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--cyan-glow);
+            animation: fadeIn 1s ease-in;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: slideUp 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .floating-card {
+            background: var(--bg-card);
+            padding: 20px 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .section-title span {
+            color: var(--cyan);
+        }
+
+        /* Services Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px var(--cyan-glow);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* About & Why Us */
+        .flex-split {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .flex-half {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--cyan);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        /* Footer */
+        footer {
+            background: #05080f;
+            padding: 50px 5% 20px;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            header h1 { font-size: 2.5rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-badge">LD <span>Technologies</span></div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#why-us">Why Us</a>
+        </div>
+        <a href="#contact" class="btn">Contact Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="location-tag">📍 Kacheri, Kotido District</div>
+        <h1>Powering Your Digital <span>Future</span></h1>
+        <p>Your trusted technology partner in Northeastern Uganda. Delivering innovative solutions to elevate your business.</p>
+        
+        <div class="floating-card">
+            <h3>Ready to upgrade your tech?</h3>
+            <p style="margin:0; font-size: 0.9rem;">Scroll down to explore our 11 professional services.</p>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <div class="grid">
+            <!-- 11 Services (You can rename these as needed!) -->
+            <div class="card"><div class="card-icon">💻</div><h3>IT Consulting</h3><p>Strategic technology advice to optimize your business operations.</p></div>
+            <div class="card"><div class="card-icon">🌐</div><h3>Network Setup</h3><p>Reliable LAN/WAN installation and configuration.</p></div>
+            <div class="card"><div class="card-icon">🖥️</div><h3>Web Development</h3><p>Custom, responsive websites designed for your brand.</p></div>
+            <div class="card"><div class="card-icon">🔧</div><h3>Hardware Repair</h3><p>Expert diagnosis and repair for computers and servers.</p></div>
+            <div class="card"><div class="card-icon">🛡️</div><h3>Cybersecurity</h3><p>Protecting your data from digital threats and breaches.</p></div>
+            <div class="card"><div class="card-icon">☁️</div><h3>Cloud Solutions</h3><p>Secure cloud hosting and data migration services.</p></div>
+            <div class="card"><div class="card-icon">📷</div><h3>CCTV Installation</h3><p>High-definition security camera setup and monitoring.</p></div>
+            <div class="card"><div class="card-icon">💾</div><h3>Data Backup</h3><p>Automated backup systems and disaster recovery.</p></div>
+            <div class="card"><div class="card-icon">📱</div><h3>Software Dev</h3><p>Custom application development for mobile and desktop.</p></div>
+            <div class="card"><div class="card-icon">🎓</div><h3>Tech Training</h3><p>Empowering your staff with essential digital skills.</p></div>
+            <div class="card"><div class="card-icon">📞</div><h3>24/7 Support</h3><p>Round-the-clock technical assistance for your business.</p></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="flex-split">
+            <div class="flex-half">
+                <h2>About <span>LD Technologies</span></h2>
+                <p style="margin-top: 20px; color: var(--text-muted);">Located in the heart of Kacheri, Kotido, LD Technologies is bridging the digital divide by bringing cutting-edge tech solutions to our local community and beyond. We believe in scalable, secure, and smart technology.</p>
+            </div>
+            <div class="flex-half" style="background: var(--bg-card); padding: 30px; border-radius: 8px; border: 1px solid var(--cyan);">
+                <h3 style="color: var(--cyan);">Business Highlights</h3>
+                <ul class="feature-list">
+                    <li>Locally Owned & Operated</li>
+                    <li>Expert Technicians</li>
+                    <li>Modern Digital Infrastructure</li>
+                    <li>Community Focused</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" style="background: rgba(0, 240, 255, 0.02);">
+        <h2 class="section-title">Why <span>Choose Us</span></h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); text-align: center;">
+            <div class="card">
+                <h3 style="color: var(--cyan);">01.</h3>
+                <h4>Reliability</h4>
+                <p style="margin-top: 10px;">We deliver systems you can count on, day or night.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--cyan);">02.</h3>
+                <h4>Speed</h4>
+                <p style="margin-top: 10px;">Fast turnaround times for repairs and installations.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--cyan);">03.</h3>
+                <h4>Innovation</h4>
+                <p style="margin-top: 10px;">Using the latest tech stacks and modern hardware.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--cyan);">04.</h3>
+                <h4>Security</h4>
+                <p style="margin-top: 10px;">Top-tier encryption and physical security standards.</p>
+            </div>
+            <div class="card">
+                <h3 style="color: var(--cyan);">05.</h3>
+                <h4>Local Care</h4>
+                <p style="margin-top: 10px;">Deep understanding of Kotido's unique tech needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <div class="contact-container">
+            <p style="text-align: center; margin-bottom: 30px; color: var(--text-muted);">📍 Visit us in Kacheri, Kotido or send us a message below.</p>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Select a Service</option>
+                        <option value="consulting">IT Consulting</option>
+                        <option value="network">Network Setup</option>
+                        <option value="web">Web Development</option>
+                        <option value="repair">Hardware Repair</option>
+                        <option value="other">Other Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo-badge" style="margin-bottom: 20px;">LD <span>Tech</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Powering Northeastern Uganda with innovative tech solutions.</p>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 20px; color: #fff;">Quick Links</h3>
+                <ul style="list-style: none; color: var(--text-muted); line-height: 2;">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 20px; color: #fff;">Contact Info</h3>
+                <ul style="list-style: none; color: var(--text-muted); line-height: 2;">
+                    <li>📍 Kacheri, Kotido District</li>
+                    <li>📞 +256 XXX XXX XXX (Add your number)</li>
+                    <li>✉️ info@ldtech.co.ug (Add your email)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LD Technologies. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
